@@ -200,6 +200,11 @@ export async function endpointOai(
 
 			// Combine model defaults with request-specific parameters
 			const parameters = { ...model.parameters, ...generateSettings };
+
+			// Build model ID with optional provider suffix (e.g., "model:fastest" or "model:together")
+			const baseModelId = model.id ?? model.name;
+			const modelId = provider && provider !== "auto" ? `${baseModelId}:${provider}` : baseModelId;
+
 			const defaultMaxTokens = config.DEFAULT_MAX_TOKENS
 				? parseInt(config.DEFAULT_MAX_TOKENS)
 				: undefined;
